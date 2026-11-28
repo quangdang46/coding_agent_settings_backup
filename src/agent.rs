@@ -530,6 +530,13 @@ impl Registry {
 mod tests {
     use super::*;
 
+    fn tmp_path(name: &str) -> String {
+        std::env::temp_dir()
+            .join(name)
+            .to_string_lossy()
+            .into_owned()
+    }
+
     #[test]
     fn twenty_builtin_agents_with_unique_keys() {
         let agents = builtin_agents().unwrap();
@@ -579,7 +586,7 @@ mod tests {
             crate::config::CustomAgentConfig {
                 enabled: true,
                 display_name: Some("My Agent".into()),
-                locations: vec!["/tmp/myagent".into()],
+                locations: vec![tmp_path("myagent")],
                 exclusions: vec![],
             },
         );
@@ -599,7 +606,7 @@ mod tests {
             crate::config::CustomAgentConfig {
                 enabled: true,
                 display_name: None,
-                locations: vec!["/tmp/loc-a".into(), "/tmp/loc-b".into()],
+                locations: vec![tmp_path("loc-a"), tmp_path("loc-b")],
                 exclusions: vec![],
             },
         );
@@ -625,7 +632,7 @@ mod tests {
             crate::config::CustomAgentConfig {
                 enabled: true,
                 display_name: None,
-                locations: vec!["/tmp/solo".into()],
+                locations: vec![tmp_path("solo")],
                 exclusions: vec![],
             },
         );
@@ -658,7 +665,7 @@ mod tests {
                 bad.to_string(),
                 crate::config::CustomAgentConfig {
                     enabled: true,
-                    locations: vec!["/tmp/x".into()],
+                    locations: vec![tmp_path("x")],
                     ..Default::default()
                 },
             );
@@ -673,7 +680,7 @@ mod tests {
                 good.to_string(),
                 crate::config::CustomAgentConfig {
                     enabled: true,
-                    locations: vec!["/tmp/x".into()],
+                    locations: vec![tmp_path("x")],
                     ..Default::default()
                 },
             );
